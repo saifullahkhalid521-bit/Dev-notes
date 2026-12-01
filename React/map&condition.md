@@ -1,5 +1,5 @@
-. map 
-. condition
+* map 
+* condition
 
 # React Lists & `.map()` - Detailed Notes
 
@@ -210,4 +210,21 @@ React mein numbers ke sath && use karte waqt dhyan rakhna.
 
 // ✅ SAHI (0 ko bypass karne ke liye condition likho)
 {messageCount > 0 && <p>You have messages</p>}
+```
+
+* Nester ternary examper
+```jsx
+export function Weather({ temperature }) {
+  return (
+    <div>
+      {temperature >= 30 ? (
+        <h2>It's Hot! 🥵</h2>
+      ) : temperature <= 15 ? (
+        <h2>It's Cold! 🥶</h2>
+      ) : (
+        <h2>Weather is Pleasant! 😊</h2>
+      )}
+    </div>
+  );
+}
 ```
