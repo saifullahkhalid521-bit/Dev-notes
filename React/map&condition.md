@@ -181,3 +181,33 @@ export function LoginStatus({ isLoggedIn }) {
 }
 ```
 Kaise kaam kar raha hai: Agar isLoggedIn true hai, toh <h1>Welcome Back!</h1> render hoga, warna <h1>Please Login</h1>.
+
+
+## Logical AND (&&)
+Jab humein "Agar aisa hai toh ye dikhao, warna kuch mat dikhao" (If condition) karna ho.
+
+```jsx
+JavaScript Syntax: condition && value
+
+React mein use:
+export function Inbox({ unreadMessages }) {
+  return (
+    <div>
+      <h1>My Inbox</h1>
+      {unreadMessages.length > 0 && <p>You have {unreadMessages.length} new messages!</p>}
+    </div>
+  );
+}
+```
+Kaise kaam kar raha hai: Agar unreadMessages.length > 0 sach hai, tabhi <p> render hoga. Agar array khali hai (0), toh React false ko ignore kar deta hai aur <p> screen par nahi aata.
+
+## ⚠️ Ek Bahut Badi Galti (Common Mistake)
+React mein numbers ke sath && use karte waqt dhyan rakhna.
+
+```jsx
+// ❌ GALAT (Agar 0 hoga toh screen par "0" print ho jayega)
+{messageCount && <p>You have messages</p>} 
+
+// ✅ SAHI (0 ko bypass karne ke liye condition likho)
+{messageCount > 0 && <p>You have messages</p>}
+```
