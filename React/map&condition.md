@@ -1,3 +1,6 @@
+. map 
+. condition
+
 # React Lists & `.map()` - Detailed Notes
 
 ## 1. `.map()` Kya Hai aur Kyun Use Karein?
@@ -154,3 +157,27 @@ Return Missing: Agar .map() ke andar {} use kar rahe ho, toh return likhna mat b
 Object Directly Render Karna: <div>{user}</div> mat likho (yahan user ek object hai). <div>{user.name}</div> likho.
 
 Missing key: .map() ke andar bane sabse pehle parent element (jaise <div> ya <Card>) par hamesha key do.
+
+
+# Conditional Rendering (&& aur Ternary)
+
+React mein humein aksar UI mein cheezein condition ke basis par dikhani ya chhupani hoti hain. Jaise: agar user logged in hai toh "Logout" dikhao, warna "Login" dikhao. Agar data load ho raha hai toh "Loading..." dikhao, warna data dikhao.
+
+Iske liye React mein hum JavaScript ke 2 main tarike use karte hain:
+
+## Ternary Operator (? :)
+Jab humein "Agar aisa hai toh ye dikhao, warna wo dikhao" (If-else) karna ho.
+
+```jsx
+JavaScript Syntax: condition ? true_value : false_value
+
+React mein use:
+export function LoginStatus({ isLoggedIn }) {
+  return (
+    <div>
+      {isLoggedIn ? <h1>Welcome Back!</h1> : <h1>Please Login</h1>}
+    </div>
+  );
+}
+```
+Kaise kaam kar raha hai: Agar isLoggedIn true hai, toh <h1>Welcome Back!</h1> render hoga, warna <h1>Please Login</h1>.
