@@ -147,3 +147,81 @@ The arrow function is important: it makes the update happen when the
 click occurs, rather than immediately while React is rendering the
 component.
 
+## 4. What is Re-rendering?
+
+**Re-rendering means React runs a component again to work out what its
+UI should look like with the latest props and state.**
+
+For a state update, the basic flow is:
+
+1.  The component renders with `count` equal to `0`.
+2.  The user clicks **Increase**.
+3.  The event handler calls `setCount(1)`.
+4.  React schedules a re-render.
+5.  React runs the component again with the updated state.
+6.  The heading now displays `1`.
+
+A state update does not mean the browser reloads the whole page. React
+updates the UI as needed.
+
+### State update flow
+
+``` text
+User clicks a button
+        |
+        v
+Event handler runs
+        |
+        v
+State setter is called
+        |
+        v
+React schedules a re-render
+        |
+        v
+Component runs with updated state
+        |
+        v
+UI reflects the new value
+```
+
+## 5. Why not use a normal JavaScript variable?
+
+Consider this component:
+
+``` jsx
+function Counter() {
+  let count = 0;
+
+  function increase() {
+    count = count + 1;
+  }
+
+  return (
+    <>
+      <h1>{count}</h1>
+      <button onClick={increase}>Increase</button>
+    </>
+  );
+}
+```
+
+Clicking the button changes the local variable, but changing an ordinary
+variable **does not tell React to re-render**. Also, when React runs the
+component again, the local variable is created again and starts at `0`.
+
+That is why a normal variable is not suitable for data that a component
+needs to remember between renders and display when it changes.
+
+With state:
+
+``` jsx
+const [count, setCount] = useState(0);
+```
+
+React remembers the state between renders, and calling `setCount`
+requests an update.
+
+**Remember:** Changing a normal variable is not the same as updating
+React state.
+
