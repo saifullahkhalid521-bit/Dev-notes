@@ -56,3 +56,94 @@ Then create a state variable:
 const [count, setCount] = useState(0);
 ```
 
+### Understand each part
+
+  Part            Meaning
+  --------------- ------------------------------------------------------
+  `useState(0)`   Creates state with an initial value of `0`.
+  `count`         The current state value.
+  `setCount`      The function used to request an update to the state.
+
+The names `count` and `setCount` are chosen by the developer. A common
+naming pattern is `value` and `setValue`.
+
+The value passed to `useState` is the **initial state**. React uses it
+when the component is first created; it does not reset the state to that
+value on every re-render.
+
+## 3. Build a Counter App
+
+Here is a complete basic counter component:
+
+``` jsx
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>Counter: {count}</h1>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+
+      <button onClick={() => setCount(count - 1)}>
+        Decrease
+      </button>
+
+      <button onClick={() => setCount(0)}>
+        Reset
+      </button>
+    </div>
+  );
+}
+
+export default Counter;
+```
+
+### Understand the code step by step
+
+**Step 1 --- Import `useState`**
+
+``` jsx
+import { useState } from "react";
+```
+
+This makes the Hook available in this file.
+
+**Step 2 --- Create state**
+
+``` jsx
+const [count, setCount] = useState(0);
+```
+
+-   `count` holds the current number.
+-   `setCount` is used to update it.
+-   `0` is the initial value.
+
+**Step 3 --- Display the state**
+
+``` jsx
+<h1>Counter: {count}</h1>
+```
+
+Curly braces `{}` let us place a JavaScript expression inside JSX. React
+displays the current value of `count`.
+
+**Step 4 --- Update the state**
+
+``` jsx
+<button onClick={() => setCount(count + 1)}>
+  Increase
+</button>
+```
+
+When the button is clicked, the event handler calls `setCount` with the
+next value.
+
+The arrow function is important: it makes the update happen when the
+click occurs, rather than immediately while React is rendering the
+component.
+
