@@ -225,3 +225,96 @@ requests an update.
 **Remember:** Changing a normal variable is not the same as updating
 React state.
 
+## 6. `useState` can store different types of data
+
+State is not limited to numbers. It can hold any kind of JavaScript
+value.
+
+``` jsx
+// Number
+const [age, setAge] = useState(22);
+
+// String
+const [name, setName] = useState("Saifullah");
+
+// Boolean
+const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+// Array
+const [tasks, setTasks] = useState([]);
+
+// Object
+const [user, setUser] = useState({
+  name: "Saifullah",
+  role: "Developer"
+});
+```
+
+Examples of where these might be used:
+
+  State type   Possible use
+  ------------ -------------------------------------
+  Number       Counter, quantity, score
+  String       Name, search text, form input
+  Boolean      Menu open/closed, logged in/out
+  Array        Todo tasks, products, notifications
+  Object       User details, form data, settings
+
+When updating arrays or objects in state, create a new array or object
+instead of changing the existing one directly. For example:
+
+``` jsx
+setUser({
+  ...user,
+  role: "Full-Stack Developer"
+});
+```
+
+This copies the existing properties and replaces `role` in the new
+object.
+
+## 7. Important rule: use the setter to update state
+
+Do not directly assign a new value to the state variable.
+
+**Incorrect:**
+
+``` jsx
+count = count + 1;
+```
+
+**Correct:**
+
+``` jsx
+setCount(count + 1);
+```
+
+The setter tells React that the state should be updated. Direct
+assignment does not do that.
+
+### Functional state updater
+
+You can also write:
+
+``` jsx
+setCount(prevCount => prevCount + 1);
+```
+
+Here, `prevCount` is the previous state value supplied by React.
+
+Use this form when the next state depends on the previous state. It is
+especially useful when several updates may be queued together.
+
+For example, to increase the count three times in one event:
+
+``` jsx
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+```
+
+This applies three updates based on the previous queued value.
+
+By contrast, writing `setCount(count + 1)` three times in the same event
+usually requests the same next value three times, because each
+expression reads the same render's `count`.
