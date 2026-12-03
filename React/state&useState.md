@@ -318,3 +318,109 @@ This applies three updates based on the previous queued value.
 By contrast, writing `setCount(count + 1)` three times in the same event
 usually requests the same next value three times, because each
 expression reads the same render's `count`.
+
+## 8. Common beginner mistakes
+
+### Mistake 1 --- Forgetting to import the Hook
+
+``` jsx
+import { useState } from "react";
+```
+
+Make sure `useState` is imported from React when using this import
+style.
+
+### Mistake 2 --- Calling the setter immediately in `onClick`
+
+**Incorrect:**
+
+``` jsx
+<button onClick={setCount(count + 1)}>Increase</button>
+```
+
+This calls the setter while rendering.
+
+**Correct:**
+
+``` jsx
+<button onClick={() => setCount(count + 1)}>
+  Increase
+</button>
+```
+
+The function runs after the click.
+
+### Mistake 3 --- Directly changing state
+
+Do not use `count = count + 1`. Use `setCount`.
+
+### Mistake 4 --- Expecting state to change immediately
+
+A setter requests a state update. The current `count` variable does not
+change inside the already-running event handler. React applies the
+update for a later render.
+
+## 9. Quick revision
+
+  -----------------------------------------------------------------------
+  Question                            Short answer
+  ----------------------------------- -----------------------------------
+  What is state?                      Data a component remembers and
+                                      manages.
+
+  What is `useState`?                 A Hook used to add state to a
+                                      functional component.
+
+  What does `count` represent?        The current state value for that
+                                      render.
+
+  What does `setCount` do?            Requests an update to the state.
+
+  What is the initial value?          The value passed to `useState`,
+                                      such as `0`.
+
+  What is re-rendering?               React runs the component again to
+                                      calculate the updated UI.
+
+  Why not use a normal variable?      Changing it does not trigger a
+                                      React re-render, and it does not
+                                      persist as component state.
+
+  When should I use a functional      When the next state depends on the
+  updater?                            previous state.
+  -----------------------------------------------------------------------
+
+### The three most important things to remember
+
+1.  **State** is a component's memory for data that can change.
+2.  **`useState`** creates state and gives you the current value plus a
+    setter function.
+3.  **Calling the setter** requests a re-render so the UI can show the
+    updated state.
+
+## 10. Practice task --- Counter App
+
+Build the counter yourself without copying the complete solution first.
+
+Requirements:
+
+-   Start the count at `0`.
+-   Add an **Increase** button that adds `1`.
+-   Add a **Decrease** button that subtracts `1`.
+-   Add a **Reset** button that returns the count to `0`.
+-   Display the current count on the screen.
+
+### Check your understanding
+
+Before moving on, try explaining these in your own words:
+
+-   What is state in React?
+-   What does `useState` return?
+-   What happens after calling a state setter?
+-   Why does changing a normal variable not update the UI?
+
+------------------------------------------------------------------------
+
+**Study tip:** Read the quick revision table whenever you need a fast
+reminder. Return to the full examples when you need to understand how
+the concept works in code.
