@@ -217,13 +217,7 @@ React mein numbers ke sath && use karte waqt dhyan rakhna.
 export function Weather({ temperature }) {
   return (
     <div>
-      {temperature >= 30 ? (
-        <h2>It's Hot! 🥵</h2>
-      ) : temperature <= 15 ? (
-        <h2>It's Cold! 🥶</h2>
-      ) : (
-        <h2>Weather is Pleasant! 😊</h2>
-      )}
+      {temperature >= 30 ? (<h2>It's Hot! 🥵</h2>) : temperature <= 15 ? (<h2>It's Cold! 🥶</h2>) : (<h2>Weather is Pleasant! 😊</h2>)}
     </div>
   );
 }
