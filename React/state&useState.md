@@ -428,4 +428,28 @@ export function BuggyCounter() {
     </div>
   );
 }
+
+```
+### Exapmle with condition 
+```jsx
+export function ShoppingCart () {
+  const [cartCount , setCartCount] = useState(0);
+  function threePluse () {
+    setCartCount(prevCart => prevCart + 1)
+    setCartCount(prevCart => prevCart + 1)
+    setCartCount(prevCart => prevCart + 1)
+  }
+  function twoMsn () {
+    setCartCount (prevCart => (prevCart > 0 ? prevCart -1 : 0))
+    setCartCount (prevCart => (prevCart > 0 ? prevCart -1 : 0))
+  }
+    return (
+      <div>
+        <h2>Cart item: {cartCount}</h2>
+        <button onClick={threePluse}>Add 3 items</button>
+
+        <button onClick={twoMsn} >Remove 2 items</button>
+      </div>
+    )
+}
 ```
