@@ -398,29 +398,34 @@ update for a later render.
 3.  **Calling the setter** requests a re-render so the UI can show the
     updated state.
 
-## 10. Practice task --- Counter App
 
-Build the counter yourself without copying the complete solution first.
+## Updater Function (Callback)
+Jab tumhe state ki latest (sabse nayi) value chahiye (jaise loop mein ya multiple updates mein), toh tum setCount ke andar ek function pass karte ho:
 
-Requirements:
+```jsx
+setCount(prevCount => prevCount + 1);
+```
+Yahan prevCount hamesha state ki sabse latest value hoti hai. Isse React ko pata chalta hai ki purani value ke upar naya update karna hai.
 
--   Start the count at `0`.
--   Add an **Increase** button that adds `1`.
--   Add a **Decrease** button that subtracts `1`.
--   Add a **Reset** button that returns the count to `0`.
--   Display the current count on the screen.
+### Example
+```jsx
+import { useState } from "react";
 
-### Check your understanding
+export function BuggyCounter() {
+  const [count, setCount] = useState(0);
 
-Before moving on, try explaining these in your own words:
+  function handleTripleClick() {
+    // Humne 3 baar state badhane ki koshish ki
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(count + 1);
+  }
 
--   What is state in React?
--   What does `useState` return?
--   What happens after calling a state setter?
--   Why does changing a normal variable not update the UI?
-
-------------------------------------------------------------------------
-
-**Study tip:** Read the quick revision table whenever you need a fast
-reminder. Return to the full examples when you need to understand how
-the concept works in code.
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+      <button onClick={handleTripleClick}>Add 3 Points</button>
+    </div>
+  );
+}
+```
