@@ -212,13 +212,24 @@ React mein numbers ke sath && use karte waqt dhyan rakhna.
 {messageCount > 0 && <p>You have messages</p>}
 ```
 
-* Nester ternary examper
+* Nester ternary examper and condition logic 
 ```jsx
 export function Weather({ temperature }) {
   return (
     <div>
-      {temperature >= 30 ? (<h2>It's Hot! 🥵</h2>) : temperature <= 15 ? (<h2>It's Cold! 🥶</h2>) : (<h2>Weather is Pleasant! 😊</h2>)}
+      {temperature >= 30 ? 
+      (<h2>It's Hot! 🥵</h2>) 
+      : temperature <= 15 ? 
+      (<h2>It's Cold! 🥶</h2>) 
+      : (<h2>Weather is Pleasant! 😊</h2>)}
     </div>
   );
 }
+
+{isOpen && (
+  count > 0 
+    ? <h3>You have {count} new messages</h3> 
+    : <h3>No new messages</h3>
+)}
+
 ```
