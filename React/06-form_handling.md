@@ -90,3 +90,86 @@ const [name, setName] = useState("");
 In a real React component, this is exactly what happens through value and onChange.
 
 Remember: Controlled Component = Input + State + onChange.
+
+
+## Handling Multiple Form Inputs
+Imagine you have three input fields:
+- Name
+- Email
+- Age
+Do we need three different state variables?
+
+Yes, we can use three different states:
+```jsx
+const [name, setName] = useState("");
+const [email, setEmail] = useState("");
+const [age, setAge] = useState("");
+
+<input
+  type="text"
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+/>
+
+<input
+  type="email"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+/>
+
+<input
+  type="number"
+  value={age}
+  onChange={(e) => setAge(e.target.value)}
+/>
+```
+Notice that we're using the same syntax for every input.
+Only the state variable and setter function change.
+
+
+### Another approach: Store all form data in one object
+When forms become bigger, we can keep all the form values inside one state object.
+```jsx
+const [formData, setFormData] = useState({
+  name: "",
+  email: "",
+  age: ""
+});
+
+// Now how do we update individual fields?
+// We use the spread operator:
+
+onChange={(e) =>
+  setFormData({
+    ...formData,
+    name: e.target.value
+  })
+}
+
+// ...formData copies the existing properties.
+
+// name: e.target.value updates the name property.
+
+// setFormData() stores the new object in state.
+
+
+// For example, if the previous object was:
+{
+  name: "",
+  email: "test@gmail.com",
+  age: "22"
+}
+
+
+// After entering Saifullah in the name field:
+{
+  name: "Saifullah",
+  email: "test@gmail.com",
+  age: "22"
+}
+
+
+// The other fields remain unchanged.
+// A better reusable approach
+// Instead of writing separate update logic for every field, we can use the input's name attribute.
+```
