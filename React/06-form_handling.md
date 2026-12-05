@@ -1,5 +1,11 @@
 # Form Handling
 
+## Topics
+1. what is Form handling
+2. Understanding the important syntax 
+3. What are Controlled Components
+4. Handling Multiple Form Inputs
+
 * Some HTML form tags
 ```HTML
 HTML Element	Purpose
