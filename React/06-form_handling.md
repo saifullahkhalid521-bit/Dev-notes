@@ -173,3 +173,51 @@ onChange={(e) =>
 // A better reusable approach
 // Instead of writing separate update logic for every field, we can use the input's name attribute.
 ```
+
+### A better reusable approach
+
+* Instead of writing separate update logic for every field, we can use the input's name attribute.
+```jsx
+function handleChange(e) {
+  const { name, value } = e.target;
+
+  setFormData(prevData => ({
+    ...prevData,
+    [name]: value
+  }));
+}
+
+// Then use the same function for all inputs:
+
+<input
+  type="text"
+  name="name"
+  value={formData.name}
+  onChange={handleChange}
+/>
+
+<input
+  type="email"
+  name="email"
+  value={formData.email}
+  onChange={handleChange}
+/>
+
+<input
+  type="number"
+  name="age"
+  value={formData.age}
+  onChange={handleChange}
+/>
+
+// Important syntax:
+[name]: value
+```
+
+This is called a computed property name.
+
+It means JavaScript will use the value stored in the name variable as the object's property name.
+
+For example, if name contains "email", JavaScript updates the email property.
+
+This pattern is very useful in real React forms.
