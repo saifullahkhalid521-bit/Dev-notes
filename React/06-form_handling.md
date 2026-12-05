@@ -74,3 +74,19 @@ some common inputs
 <input type="date" />
 <input type="checkbox" />
 ```
+
+## What are Controlled Components?
+* A Controlled Component is a form input whose value is controlled by React State. In simple words:
+React State decides what value should appear inside the input.
+```jsx
+const [name, setName] = useState("");
+
+<input
+  type="text"
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+/>
+```
+In a real React component, this is exactly what happens through value and onChange.
+
+Remember: Controlled Component = Input + State + onChange.
