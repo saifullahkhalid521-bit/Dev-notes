@@ -61,3 +61,53 @@ Ye browser ko batata hai ki ye button form ko submit karne ke liye hai.
 3. handleSubmit()
 
 Ye hamara function hai jo form submit hone par execute hota hai.
+
+
+### Lekin is code mein ek important problem hai!
+
+3. event.preventDefault() kya hota hai?
+Ye Form Submission ka sabse important concept hai.
+
+Normally HTML form submit hone par browser apna default behaviour perform karta hai.
+
+For example:
+- Page reload ho sakta hai.
+- Browser form data ko default form submission process mein bhej sakta hai.
+- Current page refresh ho sakta hai.
+Lekin React applications mein hum generally nahi chahte ki form submit hote hi page reload ho.
+
+Hum chahte hain ki React khud form submission handle kare.
+
+Isliye hum use karte hain:
+event.preventDefault();
+
+Iska simple meaning:
+
+Browser! Tum apna default kaam mat karo. Form submission ko hum JavaScript se handle karenge.
+
+### Example:
+```jsx
+function MyForm() {
+
+  function handleSubmit(event) {
+
+    event.preventDefault();
+
+    console.log("Form Submitted!");
+    
+  }
+  
+  return (
+    <form onSubmit={handleSubmit}>
+
+      <input type="text" />
+
+      <button type="submit">
+        Submit
+      </button>
+
+    </form>
+  );
+}
+```
+Ab page reload nahi hoga aur console mein message print hoga.
