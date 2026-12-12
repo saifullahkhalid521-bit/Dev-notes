@@ -243,3 +243,14 @@ Kyun?
 Because hum pehle se hi formData state mein saari input values store kar rahe hain.
 
 Isliye submission ke time simply formData access kar liya.
+
+## lesson ka quick revision
+Concept	Kaam
+onSubmit	          ||Form submission detect karta hai
+handleSubmit	      ||Submission ka logic execute karta hai
+event	              ||Event ki information deta hai
+preventDefault()	  ||Browser ka default form behaviour rokta hai
+formData	          ||Form ki saari current values store karta hai
+console.log()	      ||Submitted data console mein show karta hai
+
+#### Ek important baat: Abhi hum data console mein show kar rahe hain. Real applications mein isi data ko API/backend ko send kiya ja sakta hai, jahan database mein save kiya jaata hai.
