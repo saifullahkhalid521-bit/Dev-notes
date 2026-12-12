@@ -94,7 +94,7 @@ function MyForm() {
     event.preventDefault();
 
     console.log("Form Submitted!");
-    
+
   }
   
   return (
@@ -111,3 +111,135 @@ function MyForm() {
 }
 ```
 Ab page reload nahi hoga aur console mein message print hoga.
+
+## 4. Controlled Components ke saath Form Submission
+
+- State kya hota hai.
+- useState kaise use karte hain.
+- State update kaise karte hain.
+- Props aur State ka difference.
+- Form handling.
+- handleChange.
+- Controlled Components.
+Ab in sabko combine karte hain.
+
+* Imagine karo hum ek registration form bana rahe hain.
+
+```jsx
+
+import { useState } from "react";
+
+function RegistrationForm() {
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: ""
+  });
+
+  // Input change handle karna
+  function handleChange(e) {
+
+    const { name, value } = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value
+    }));
+
+  }
+
+  // Form submission handle karna
+  function handleSubmit(e) {
+
+    e.preventDefault();
+
+    console.log(formData);
+
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+
+      <input
+        type="text"
+        name="firstName"
+        placeholder="First Name"
+        value={formData.firstName}
+        onChange={handleChange}
+      />
+
+      <input
+        type="text"
+        name="lastName"
+        placeholder="Last Name"
+        value={formData.lastName}
+        onChange={handleChange}
+      />
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        value={formData.email}
+        onChange={handleChange}
+      />
+
+      <button type="submit">
+        Register
+      </button>
+
+    </form>
+  );
+}
+
+export default RegistrationForm;
+
+```
+
+### poora flow samjho
+
+Is example mein 3 important steps hain:
+
+1. Step 1: User input enter karta hai
+   
+   onChange execute hota hai aur handleChange state update karta hai.
+   
+   Input → handleChange → formData updated
+2. Step 2: User Submit button click karta hai
+   
+   Form ka onSubmit event trigger hota hai.
+   
+   Submit button → handleSubmit
+3. Step 3: Data collect hota hai
+   
+   event.preventDefault() page reload rokta hai aur console.log(formData) current form data show karta hai.
+   
+   handleSubmit → formData → Console
+
+### Console mein output kaisa dikhega?
+
+```jsx   
+Agar user ye details enter karta hai:
+{
+  firstName: "Saif",
+  lastName: "Khalid",
+  email: "saif@gmail.com"
+}
+
+Toh Submit click karne par console mein ye output aayega:
+
+{
+  firstName: "Saif",
+  lastName: "Khalid",
+  email: "saif@gmail.com"
+}
+```
+
+Notice karo: Humein manually har input ka data collect nahi karna pada.
+
+Kyun?
+
+Because hum pehle se hi formData state mein saari input values store kar rahe hain.
+
+Isliye submission ke time simply formData access kar liya.
