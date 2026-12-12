@@ -5,11 +5,13 @@
 * Imagine karo tum ek website bana rahe ho jisme ek registration form hai.
 
 User apni details enter karta hai:
-- First Name: Saif
-- Last Name: Khalid
-- Email: saif@gmail.com
-- City: Jamshedpur
-Ab user jab Submit button click karta hai, toh kya hona chahiye?
+- First Name:    Saif
+- Last Name:     Khalid
+- Email:         saif@gmail.com
+- City:          Jamshedpur
+
+* Ab user jab Submit button click karta hai, toh kya hona chahiye?
+
 1. React ko pata chale ki user ne Submit button click kiya hai.
 2. Form ka data collect ho.
 3. Data ko process kiya jaye.
@@ -50,7 +52,7 @@ export default MyForm;
 
 1. onSubmit={handleSubmit}
 
-Iska matlab hai:
+* Iska matlab hai:
 
 Jab bhi form submit hoga, React handleSubmit function ko call karega.
 
@@ -71,9 +73,9 @@ Ye Form Submission ka sabse important concept hai.
 Normally HTML form submit hone par browser apna default behaviour perform karta hai.
 
 For example:
-- Page reload ho sakta hai.
-- Browser form data ko default form submission process mein bhej sakta hai.
-- Current page refresh ho sakta hai.
+1. Page reload ho sakta hai.
+2. Browser form data ko default form submission process mein bhej sakta hai.
+3. Current page refresh ho sakta hai.
 Lekin React applications mein hum generally nahi chahte ki form submit hote hi page reload ho.
 
 Hum chahte hain ki React khud form submission handle kare.
@@ -110,18 +112,19 @@ function MyForm() {
   );
 }
 ```
-Ab page reload nahi hoga aur console mein message print hoga.
+* Ab page reload nahi hoga aur console mein message print hoga.
 
 ## 4. Controlled Components ke saath Form Submission
 
-- State kya hota hai.
-- useState kaise use karte hain.
-- State update kaise karte hain.
-- Props aur State ka difference.
-- Form handling.
-- handleChange.
-- Controlled Components.
-Ab in sabko combine karte hain.
+1. State kya hota hai.
+2. useState kaise use karte hain.
+3. State update kaise karte hain.
+4. Props aur State ka difference.
+5. Form handling.
+6. handleChange.
+7. Controlled Components.
+
+* Ab in sabko combine karte hain.
 
 * Imagine karo hum ek registration form bana rahe hain.
 
@@ -236,13 +239,13 @@ Toh Submit click karne par console mein ye output aayega:
 }
 ```
 
-Notice karo: Humein manually har input ka data collect nahi karna pada.
+1. Notice karo: Humein manually har input ka data collect nahi karna pada.
 
-Kyun?
+2. Kyun?
 
-Because hum pehle se hi formData state mein saari input values store kar rahe hain.
+3. Because hum pehle se hi formData state mein saari input values store kar rahe hain.
 
-Isliye submission ke time simply formData access kar liya.
+* Isliye submission ke time simply formData access kar liya.
 
 ## lesson ka quick revision
 Concept	Kaam
