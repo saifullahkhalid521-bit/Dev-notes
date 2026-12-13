@@ -509,3 +509,74 @@ Example:
 
 Agar sab correct hai toh {} return hoga.
 
+
+##  Handle form submission with validation
+
+Ab hum validation ko form submission ke saath connect karenge.
+
+```jsx
+function handleSubmit(e) {
+
+  e.preventDefault();
+
+  const validationErrors = validateForm();
+
+  setErrors(validationErrors);
+
+  if (Object.keys(validationErrors).length === 0) {
+    alert("Registration Successful!");
+  }
+}
+```
+
+Samajhte hain:
+
+* Step 1
+e.preventDefault();
+
+
+Browser ka default form submission prevent karega.
+
+* Step 2
+const validationErrors = validateForm();
+
+
+Validation function call hoga aur errors return karega.
+
+* Step 3
+setErrors(validationErrors);
+
+
+Errors state update hogi.
+
+* Step 4
+if (Object.keys(validationErrors).length === 0)
+
+
+Yahan ek naya concept hai:
+
+Object.keys() object ki saari keys ka array return karta hai.
+
+Example:
+```jsx
+const errors = {
+  email: "Invalid email",
+  password: "Too short"
+};
+
+Object.keys(errors);
+
+Output:
+["email", "password"]
+
+Aur:
+Object.keys({}).length
+
+Output: 0
+```
+
+
+Matlab agar errors object empty hai, toh form validation pass ho gayi!
+
+Important: Hum setErrors() ke immediately baad errors state check nahi kar rahe. Hum validation function se mile hue validationErrors ko directly check kar rahe hain. React state updates asynchronous hoti hain.
+
