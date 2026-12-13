@@ -580,3 +580,44 @@ Matlab agar errors object empty hai, toh form validation pass ho gayi!
 
 Important: Hum setErrors() ke immediately baad errors state check nahi kar rahe. Hum validation function se mile hue validationErrors ko directly check kar rahe hain. React state updates asynchronous hoti hain.
 
+## 8. Show error messages in JSX
+
+Abhi tak humne errors check karke object mein store kiye hain.
+Lekin user ko errors dikhayenge kaise?
+
+Yahan conditional rendering ka use hoga.
+
+Name field:
+```jsx
+<div>
+  <input
+    type="text"
+    name="name"
+    placeholder="Enter your name"
+    value={formData.name}
+    onChange={handleChange}
+  />
+
+  {errors.name && <p>{errors.name}</p>}
+</div>
+
+
+Email field:
+<div>
+  <input
+    type="text"
+    name="email"
+    placeholder="Enter your email"
+    value={formData.email}
+    onChange={handleChange}
+  />
+
+  {errors.email && <p>{errors.email}</p>}
+</div>
+```
+
+Same pattern password aur confirm password mein bhi use hoga.
+
+Notice karo: name attribute ki value aur formData ki property same honi chahiye. Isse hamara handleChange correct field update kar pata hai.
+
+
