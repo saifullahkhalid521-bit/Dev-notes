@@ -879,3 +879,32 @@ For example:
 * Backend: Password rules enforce karna aur securely hash karna.
 
 Ye hum PERN roadmap mein backend ke time detail mein karenge.
+
+
+## Week 10 – What you should remember
+
+##### Concept	               Important syntax
+
+Store form values	          useState()
+
+Store errors	              useState({})
+
+Update input	              handleChange()
+
+Prevent default	            e.preventDefault()
+
+Validate inputs	            validateForm()
+
+Store errors	              setErrors()
+
+Check errors	              Object.keys()
+
+Show errors	                Conditional rendering
+
+Minimum characters	        .length
+
+Remove extra spaces	        .trim()
+
+Compare passwords	          !==
+
+Validate email pattern	    Regex .test()
