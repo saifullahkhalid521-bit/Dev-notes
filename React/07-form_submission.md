@@ -621,3 +621,151 @@ Same pattern password aur confirm password mein bhi use hoga.
 Notice karo: name attribute ki value aur formData ki property same honi chahiye. Isse hamara handleChange correct field update kar pata hai.
 
 
+## 9. Complete working code
+Ab saare concepts ko combine karke complete component dekho.
+
+```jsx
+import { useState } from "react";
+
+export default function RegistrationForm() {
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: ""
+  });
+
+  const [errors, setErrors] = useState({});
+
+  // Handle input changes
+  function handleChange(e) {
+    const { name, value } = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value
+    }));
+  }
+
+  // Validate all fields
+  function validateForm() {
+    const newErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    } 
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Enter a valid email";
+    }
+
+    if (!formData.password) {
+      newErrors.password = "Password is required";
+    } 
+    else if (formData.password.length < 8) {
+      newErrors.password = "Minimum 8 characters required";
+    }
+
+    if (!formData.confirmPassword) {
+      newErrors.confirmPassword = "Confirm your password";
+    } 
+    else if (formData.password !== formData.confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match";
+    }
+
+    return newErrors;
+  }
+
+  // Handle form submission
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const validationErrors = validateForm();
+
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length === 0) {
+      alert("Registration Successful!");
+
+      console.log(formData);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate>
+
+      <h2>Registration Form</h2>
+
+      {/* Name */}
+      <div>
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter your name"
+          value={formData.name}
+          onChange={handleChange}
+        />
+        {errors.name && <p>{errors.name}</p>}
+      </div>
+
+      {/* Email */}
+      <div>
+        <input
+          type="text"
+          name="email"
+          placeholder="Enter your email"
+          value={formData.email}
+          onChange={handleChange}
+        />
+        {errors.email && <p>{errors.email}</p>}
+      </div>
+
+      {/* Password */}
+      <div>
+        <input
+          type="password"
+          name="password"
+          placeholder="Enter password"
+          value={formData.password}
+          onChange={handleChange}
+        />
+        {errors.password && <p>{errors.password}</p>}
+      </div>
+
+      {/* Confirm Password */}
+      <div>
+        <input
+          type="password"
+          name="confirmPassword"
+          placeholder="Confirm password"
+          value={formData.confirmPassword}
+          onChange={handleChange}
+        />
+        {errors.confirmPassword && (
+          <p>{errors.confirmPassword}</p>
+        )}
+      </div>
+
+      <button type="submit">Register</button>
+
+    </form>
+  );
+}
+```
+
+#### Complete example
+ Is component mein humne Form Handling + Form Submission + Form Validation teeno ko combine kar diya hai.
+
+Try karke dekho:
+* Sab fields empty rakhkar Register click karo.
+* Invalid email enter karo.
+* Password 123 enter karo.
+* Password 12345678 aur confirm password 12345679 enter karo.
+* Finally, sab correct enter karke submit karo.
+Har situation mein different result milega.
+
+
