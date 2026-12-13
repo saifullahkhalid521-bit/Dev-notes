@@ -342,3 +342,170 @@ Agar errors.email exist karta hai, tabhi error message show karo.
 Agar error nahi hai toh kuch show mat karo.
 
 Ye teen concepts aaj ke topic ke sabse important building blocks hain.
+
+
+## Let's build a complete React Form Validation
+Ab ek Registration Form banate hain.
+
+Hum 4 fields use karenge:
+
+Field	              Validation rule
+Name	              Required
+Email	              Valid email format
+Password	          Minimum 8 characters
+Confirm Password	  Password se match hona chahiye
+
+
+#### Step 1: State setup
+```jsx
+import { useState } from "react";
+
+export default function RegistrationForm() {
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: ""
+  });
+
+  const [errors, setErrors] = useState({});
+
+}
+```
+
+Yahan:
+* formData user ki entered values store karega.
+* errors validation errors store karega.
+
+#### Step 2: Handle input changes
+```jsx
+Ye tum pehle hi Form Handling mein kar chuke ho.
+function handleChange(e) {
+  const { name, value } = e.target;
+
+  setFormData((prevData) => ({
+    ...prevData,
+    [name]: value
+  }));
+}
+```
+
+Jab user input change karega, formData update hoga.
+
+#### Step 3: Create validation function
+
+Ab sabse important part!
+```jsx
+function validateForm() {
+
+  const newErrors = {};
+
+  if (!formData.name.trim()) {
+    newErrors.name = "Name is required";
+  }
+
+  if (!formData.email.trim()) {
+    newErrors.email = "Email is required";
+  } 
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    newErrors.email = "Enter a valid email";
+  }
+
+  if (!formData.password) {
+    newErrors.password = "Password is required";
+  } 
+  else if (formData.password.length < 8) {
+    newErrors.password = "Password must be at least 8 characters";
+  }
+
+  if (!formData.confirmPassword) {
+    newErrors.confirmPassword = "Please confirm your password";
+  } 
+  else if (formData.password !== formData.confirmPassword) {
+    newErrors.confirmPassword = "Passwords do not match";
+  }
+
+  return newErrors;
+}
+```
+Bhai, ab isko ek-ek karke samajhte hain.
+
+1. const newErrors = {};
+
+Ek empty object banaya jisme hum errors add karenge.
+
+2. Name validation
+
+```jsx
+if (!formData.name.trim()) {
+  newErrors.name = "Name is required";
+}
+```
+
+- .trim() name ke starting aur ending ke extra spaces remove karta hai.
+- Agar name empty hai toh error add ho jayega.
+Example: "    " bhi empty maana jayega.
+
+3. Email validation
+```jsx
+if (!formData.email.trim()) {
+  newErrors.email = "Email is required";
+}
+else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+  newErrors.email = "Enter a valid email";
+}
+```
+
+Yahan do checks hain:
+
+* Email empty toh error.
+* Email ka format incorrect toh error.
+else if ka matlab hai agar pehla condition false hai tabhi doosra check hoga.
+
+.test() ek regular expression (Regex) method hai jo check karta hai ki string given pattern ko match karti hai ya nahi.
+
+4. Password validation
+```jsx
+if (!formData.password) {
+  newErrors.password = "Password is required";
+}
+else if (formData.password.length < 8) {
+  newErrors.password = "Password must be at least 8 characters";
+}
+```
+
+Yahan hum check kar rahe hain:
+
+* Password empty toh nahi?
+* Password mein minimum 8 characters hain?
+
+5. Confirm password
+```jsx
+if (!formData.confirmPassword) {
+  newErrors.confirmPassword = "Please confirm your password";
+}
+else if (formData.password !== formData.confirmPassword) {
+  newErrors.confirmPassword = "Passwords do not match";
+}
+```
+
+Simple! Dono passwords compare kar rahe hain.
+
+Agar dono same nahi hain toh error.
+
+6. Return errors
+return newErrors;
+
+Ye bahut important hai!
+
+Validation function errors object return karega.
+
+Example:
+{
+  email: "Enter a valid email",
+  password: "Password must be at least 8 characters"
+}
+
+Agar sab correct hai toh {} return hoga.
+
