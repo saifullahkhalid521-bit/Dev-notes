@@ -1,4 +1,6 @@
-# Form Submission
+# Topics 
+1. Form Submission
+2. Form Validation
 
 ## 1. Sabse pehle samjho: Form Submission hota kya hai?
 
@@ -257,3 +259,36 @@ formData	          ||Form ki saari current values store karta hai
 console.log()	      ||Submitted data console mein show karta hai
 
 #### Ek important baat: Abhi hum data console mein show kar rahe hain. Real applications mein isi data ko API/backend ko send kiya ja sakta hai, jahan database mein save kiya jaata hai.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Form Validation hota kya hai?
+
+Form Validation is the process of checking whether the information entered by a user is correct and follows the required rules before submitting the form.
+
+Matlab user ne jo information di hai, hum check karenge ki woh sahi hai ya nahi.
+
+## Form Validation ke 2 important types
+
+1. Client-side validation
+Browser / React
+User ke browser mein hi validation hoti hai.
+
+Example: Email empty hai toh React turant error dikha dega.
+
+2. Server-side validation
+Backend
+Data backend/server par dobara check hota hai.
+
+Example: React ne email valid maan liya, lekin server database mein check karega ki email already registered toh nahi hai.
+
+Abhi hum React ki client-side validation seekhenge. Backend validation future mein Node.js aur Express ke saath karenge.
+
+## Form Validation kaise work karti hai?
+
+Form validation mein 4 main cheezein hoti hain:
+1. Rules: Decide karna ki input kaisa hona chahiye.
+2. Checking: User ki entered value ko rules se compare karna.
+3. Error Messages: Agar value galat hai toh user ko batana.
+4. Successful Submission: Agar saari values correct hain toh form submit karna.
+
