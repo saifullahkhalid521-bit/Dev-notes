@@ -196,3 +196,32 @@ useEffect(() => {
 
 }, []);
 ```
+
+## important difference: Event Handler vs useEffect
+
+* Imagine karo user ne button click kiya aur tumhe LocalStorage mein data save karna hai.
+```jsx
+function handleSave() {
+  localStorage.setItem("name", "Saif");
+}
+```
+Yahan handleSave event handler hai.
+
+User ke action ke response mein kaam ho raha hai.
+
+Lekin agar tum chahte ho ki component kisi external system ke saath automatically synchronize ho, toh useEffect useful hai.
+
+**Example:** count change hone par browser title update karna.
+```jsx
+useEffect(() => {
+  document.title = `Count: ${count}`;
+}, [count]);
+```
+### Yaad rakhna:
+* User ke action ke response mein kaam → Event Handler.
+* Component ko external system ke saath synchronize karna → useEffect.
+
+1. Side Effect means external interaction.
+2. React rendering should ideally be pure.
+3. Side Effects ko rendering ke andar directly perform nahi karna chahiye.
+4. useEffect external systems ke saath synchronization manage karta hai.
