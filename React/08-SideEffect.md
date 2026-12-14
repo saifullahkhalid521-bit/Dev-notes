@@ -65,3 +65,76 @@ window.addEventListener(
   "resize",
   handleResize
 );
+
+## React Rendering vs Side Effects
+
+* React component basically UI banane ka kaam karta hai.
+
+Example:
+```jsx
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h2>{count}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+    </div>
+  );
+}
+```
+Yahan kya ho raha hai?
+1. Component execute hota hai.
+2. React count ki value read karta hai.
+3. JSX return hota hai.
+4. React screen par UI update karta hai.
+Is process ko Rendering kehte hain.
+
+**Ab ek difference samjho**
+Rendering	Side Effect
+UI calculate karna	External activity perform karna
+JSX return karna	API fetch karna
+State read karna	LocalStorage update karna
+UI display karna	Document title change karna
+
+## React component ke andar directly Side Effects kyun nahi karne chahiye?
+
+Ab ek example dekho.
+
+Suppose tumne ye code likha:
+
+```jsx
+function Counter() {
+
+  const [count, setCount] = useState(0);
+
+  document.title = `Count: ${count}`;
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      {count}
+    </button>
+  );
+}
+```
+
+Ye code kaam karega!
+
+Lekin React mein ye recommended approach nahi hai.
+
+**Problem kya hai?**
+
+React component render hone par uske andar ka code execute hota hai.
+
+Jab bhi component re-render hoga, ye line dobara execute hogi:
+document.title = `Count: ${count}`;
+
+
+Matlab humne ek external activity ko rendering ke andar perform kar diya.
+
+React chahta hai ki rendering predictable aur pure rahe.
+
+Isliye side effects ko rendering se separate rakhte hain.
