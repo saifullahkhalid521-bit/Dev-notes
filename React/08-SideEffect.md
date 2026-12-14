@@ -138,3 +138,61 @@ Matlab humne ek external activity ko rendering ke andar perform kar diya.
 React chahta hai ki rendering predictable aur pure rahe.
 
 Isliye side effects ko rendering se separate rakhte hain.
+
+
+## Pure Function vs Side Effect
+
+Ye JavaScript ka bhi important concept hai.
+```jsx
+Pure function:
+function add(a, b) {
+  return a + b;
+}
+```
+
+Same input doge toh hamesha same output milega.
+
+Ye kisi external value ko change nahi karta.
+
+**Impure function:**
+```jsx
+let total = 0;
+
+function addToTotal(value) {
+  total += value;
+}
+```
+
+Ye bahar ke total variable ko modify kar raha hai.
+
+Isliye ye function side effect produce karta hai.
+
+React components ko ideally pure functions ki tarah behave karna chahiye.
+
+Matlab:
+* Same props aur state → same JSX.
+* Rendering ke waqt external changes nahi.
+* Rendering ke waqt unnecessary external operations nahi.
+
+## React mein Side Effects handle kaise karte hain?
+
+useEffect Hook
+Important
+
+useEffect React ka hook hai jo tumhe component render hone ke baad external systems ke saath synchronize karne deta hai.
+
+**Example:**
+
+* API data fetch karna.
+* Browser title update karna.
+* Event listeners manage karna.
+* Timers manage karna.
+
+#### basic structure
+```jsx
+useEffect(() => {
+
+  // Side effect code goes here
+
+}, []);
+```
