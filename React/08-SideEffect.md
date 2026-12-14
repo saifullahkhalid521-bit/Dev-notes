@@ -1,0 +1,227 @@
+# Side Effect 
+
+## Side Effect hota kya hai?
+
+1. Sabse pehle: Side Effect hota kya hai?
+Imagine karo tum ek calculator bana rahe ho.
+```jsx
+User ne enter kiya:
+const a = 10;
+const b = 20;
+
+const result = a + b;
+
+
+Output:
+30
+```
+
+Calculator ne kya kiya?
+- Do numbers liye.
+- Unhe add kiya.
+- Result return kar diya.
+Bas! Is process mein kisi external cheez ko change nahi kiya.
+
+Lekin ab imagine karo tum chahte ho ki:
+* Browser ka title change ho.
+* Server se users ka data aaye.
+* LocalStorage mein data save ho.
+* Har 1 second mein timer update ho.
+* Kisi external event ko listen kiya jaye.
+
+ Ab tumhara component sirf calculation nahi kar raha. Woh apne bahar ki kisi cheez ke saath interact kar raha hai.
+
+ **Yahi Side Effect hai!**
+
+Simple definition:
+
+* A Side Effect is an operation that interacts with or changes something outside the normal React rendering process.
+
+* Matlab React component ke normal rendering ke alawa koi external activity perform karna.
+
+## Real-life examples of Side Effects
+
+1. Changing document title
+Browser tab ka title change karna.
+document.title = "My App";
+
+2. Fetching API data
+Server se users, products ya posts ka data lena.
+fetch("https://example.com/api");
+
+3. LocalStorage
+Browser mein data save karna.
+localStorage.setItem("name", "Saif");
+
+4. Timer
+Har second kuch execute karna.
+setInterval(() => {
+  console.log("Hello");
+}, 1000);
+
+5. Event Listeners
+Browser events ko listen karna.
+window.addEventListener(
+  "resize",
+  handleResize
+);
+
+## React Rendering vs Side Effects
+
+* React component basically UI banane ka kaam karta hai.
+
+Example:
+```jsx
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h2>{count}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+    </div>
+  );
+}
+```
+Yahan kya ho raha hai?
+1. Component execute hota hai.
+2. React count ki value read karta hai.
+3. JSX return hota hai.
+4. React screen par UI update karta hai.
+Is process ko Rendering kehte hain.
+
+**Ab ek difference samjho**
+Rendering	Side Effect
+UI calculate karna	External activity perform karna
+JSX return karna	API fetch karna
+State read karna	LocalStorage update karna
+UI display karna	Document title change karna
+
+## React component ke andar directly Side Effects kyun nahi karne chahiye?
+
+Ab ek example dekho.
+
+Suppose tumne ye code likha:
+
+```jsx
+function Counter() {
+
+  const [count, setCount] = useState(0);
+
+  document.title = `Count: ${count}`;
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      {count}
+    </button>
+  );
+}
+```
+
+Ye code kaam karega!
+
+Lekin React mein ye recommended approach nahi hai.
+
+**Problem kya hai?**
+
+React component render hone par uske andar ka code execute hota hai.
+
+Jab bhi component re-render hoga, ye line dobara execute hogi:
+document.title = `Count: ${count}`;
+
+
+Matlab humne ek external activity ko rendering ke andar perform kar diya.
+
+React chahta hai ki rendering predictable aur pure rahe.
+
+Isliye side effects ko rendering se separate rakhte hain.
+
+
+## Pure Function vs Side Effect
+
+Ye JavaScript ka bhi important concept hai.
+```jsx
+Pure function:
+function add(a, b) {
+  return a + b;
+}
+```
+
+Same input doge toh hamesha same output milega.
+
+Ye kisi external value ko change nahi karta.
+
+**Impure function:**
+```jsx
+let total = 0;
+
+function addToTotal(value) {
+  total += value;
+}
+```
+
+Ye bahar ke total variable ko modify kar raha hai.
+
+Isliye ye function side effect produce karta hai.
+
+React components ko ideally pure functions ki tarah behave karna chahiye.
+
+Matlab:
+* Same props aur state → same JSX.
+* Rendering ke waqt external changes nahi.
+* Rendering ke waqt unnecessary external operations nahi.
+
+## React mein Side Effects handle kaise karte hain?
+
+useEffect Hook
+Important
+
+useEffect React ka hook hai jo tumhe component render hone ke baad external systems ke saath synchronize karne deta hai.
+
+**Example:**
+
+* API data fetch karna.
+* Browser title update karna.
+* Event listeners manage karna.
+* Timers manage karna.
+
+#### basic structure
+```jsx
+useEffect(() => {
+
+  // Side effect code goes here
+
+}, []);
+```
+
+## important difference: Event Handler vs useEffect
+
+* Imagine karo user ne button click kiya aur tumhe LocalStorage mein data save karna hai.
+```jsx
+function handleSave() {
+  localStorage.setItem("name", "Saif");
+}
+```
+Yahan handleSave event handler hai.
+
+User ke action ke response mein kaam ho raha hai.
+
+Lekin agar tum chahte ho ki component kisi external system ke saath automatically synchronize ho, toh useEffect useful hai.
+
+**Example:** count change hone par browser title update karna.
+```jsx
+useEffect(() => {
+  document.title = `Count: ${count}`;
+}, [count]);
+```
+### Yaad rakhna:
+* User ke action ke response mein kaam → Event Handler.
+* Component ko external system ke saath synchronize karna → useEffect.
+
+1. Side Effect means external interaction.
+2. React rendering should ideally be pure.
+3. Side Effects ko rendering ke andar directly perform nahi karna chahiye.
+4. useEffect external systems ke saath synchronization manage karta hai.
