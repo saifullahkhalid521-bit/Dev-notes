@@ -225,3 +225,90 @@ useEffect(() => {
 2. React rendering should ideally be pure.
 3. Side Effects ko rendering ke andar directly perform nahi karna chahiye.
 4. useEffect external systems ke saath synchronization manage karta hai.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# useEffect kya hai?
+
+* useEffect React ka ek built-in Hook hai jo humein functional components ke andar side effects perform karne deta hai
+
+* useEffect React ko batata hai ki rendering complete hone ke baad koi external kaam kab perform karna hai.
+
+For example:
+- API se data fetch karna.
+- Document ka title change karna.
+- Timer set karna.
+- Browser ke events ko listen karna.
+- Local storage ke saath interact karna.
+
+### useEffect ka syntax
+```jsx
+import { useEffect } from "react";
+
+useEffect(() => {
+  // Side effect code
+}, []);
+```
+
+Ismein 3 important parts hain:
+Part	          |Meaning
+useEffect	      |React Hook
+() => {}	      |Effect function
+[]	            |Dependency array
+
+* Ab inhe individually samajhte hain.
+
+1. Effect function
+```jsx
+useEffect(() => {
+  console.log("Hello React!");
+});
+```
+Yahan arrow function hamara Effect Function hai.
+React is function ko rendering ke baad execute karta hai.
+
+
+2. Dependency array
+
+Ye bahut important hai.
+
+* Dependency array decide karti hai ki effect function kab execute hoga.
+
+Iske 3 important cases hain:
+
+```jsx
+Case 1: Dependency array nahi hai
+useEffect(() => {
+  console.log("Component rendered");
+});
+```
+
+Every render
+- Component initially render hoga → Effect execute.
+- State update hogi → Component re-render hoga → Effect execute.
+- Har subsequent render ke baad execute hoga.
+
+```jsx
+Case 2: Empty dependency array []
+useEffect(() => {
+  console.log("Component mounted");
+}, []);
+```
+ 
+**Mount only**
+
+1. Component initially render hoga → Effect execute.
+2. State update hogi → Component re-render hoga → Effect dobara execute nahi hoga.
+
+```jsx
+Case 3: Dependency array with values
+useEffect(() => {
+  console.log("Count changed");
+}, [count]);
+```
+
+* When dependency changes
+1. Initial render ke baad execute hoga.
+2. Jab count change hoga, effect dobara execute hoga.
+3. Agar koi doosri state change hui, lekin count same raha, toh effect execute nahi
