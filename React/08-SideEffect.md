@@ -312,3 +312,42 @@ useEffect(() => {
 1. Initial render ke baad execute hoga.
 2. Jab count change hoga, effect dobara execute hoga.
 3. Agar koi doosri state change hui, lekin count same raha, toh effect execute nahi
+
+## Ek practical example
+Ab ek Counter component banate hain:
+
+```jsx
+import { useState, useEffect } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    document.title = `Count: ${count}`;
+  }, [count]);
+
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+    </div>
+  );
+}
+
+export default Counter;
+```
+
+* Is code mein kya ho raha hai?
+1. Initially count = 0 hai.
+2. Component render hota hai.
+3. useEffect execute hota hai.
+4. Browser tab ka title Count: 0 ho jata hai.
+5. Button click karne par count increase hota hai.
+6. Component re-render hota hai.
+7. count change hone ki wajah se effect dobara execute hota hai.
+8. Browser tab ka title update ho jata hai.
+
+**Important**: useEffect ka effect function React ke commit ke baad run hota hai. Development mein Strict Mode enabled hone par initial effect extra time bhi run ho sakta hai. Isliye [] ko literally guaranteed once-only mat samajhna.
