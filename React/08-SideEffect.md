@@ -297,9 +297,9 @@ useEffect(() => {
 ```
  
 **Mount only**
-
 1. Component initially render hoga → Effect execute.
 2. State update hogi → Component re-render hoga → Effect dobara execute nahi hoga.
+**Note**Development Strict Mode mein React initial effect ko extra time run kar sakta hai. Production mein normal mount par ek baar chalega.
 
 ```jsx
 Case 3: Dependency array with values
@@ -307,6 +307,8 @@ useEffect(() => {
   console.log("Count changed");
 }, [count]);
 ```
+ 
+**React checks dependencies after rendering. If a dependency changes, the effect runs again.**
 
 * When dependency changes
 1. Initial render ke baad execute hoga.
