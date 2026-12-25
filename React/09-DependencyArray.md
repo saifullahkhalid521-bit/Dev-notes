@@ -268,3 +268,47 @@ setUser(newUser);
 **Topic:** JavaScript Fundamentals + React useEffect  
 **Week:** 11 – Side Effects and Data Fetching
 
+
+**Object.is()**
+#### Example
+```jsx
+import { useState, useEffect } from "react";
+
+export function UserTracker() {
+  const [user, setUser] = useState({
+    name: "Saif"
+  });
+
+  useEffect(() => {
+    console.log("User object changed:", user);
+  }, [user]);
+
+  function sameReference() {
+    const newUser = user;
+
+    console.log(Object.is(user, newUser)); // true
+    setUser(newUser);
+  }
+
+  function newReference() {
+    const newUser = { name: "Saif" };
+
+    console.log(Object.is(user, newUser)); // false
+    setUser(newUser);
+  }
+
+  return (
+    <div>
+      <h2>{user.name}</h2>
+
+      <button onClick={sameReference}>
+        Same Reference
+      </button>
+
+      <button onClick={newReference}>
+        New Reference
+      </button>
+    </div>
+  );
+}
+```
