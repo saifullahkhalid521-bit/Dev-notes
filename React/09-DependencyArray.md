@@ -178,3 +178,93 @@ const user2 = { name: "Saif" };
 console.log(Object.is(user1, user2)); // false
 ```
 
+### 4. Object.is() in React
+
+React uses `Object.is()` comparison when checking state updates and Effect dependencies.
+
+#### Example: Primitive State
+
+```jsx
+const [count, setCount] = useState(10);
+
+useEffect(() => {
+  console.log("Count changed:", count);
+}, [count]);
+```
+
+| State Update | Object.is() | Effect |
+|---|---|---|
+| Initial value: 10 | — | Runs |
+| 10 → 20 | false | Runs |
+| 20 → 20 | true | Doesn't run again |
+| 20 → 30 | false | Runs |
+
+#### Example: Object State
+
+```jsx
+const [user, setUser] = useState({
+  name: "Saif"
+});
+
+useEffect(() => {
+  console.log("User changed:", user);
+}, [user]);
+```
+
+**Same Reference:**
+
+```jsx
+const newUser = user;
+setUser(newUser);
+```
+
+- Same object reference.
+- `Object.is(user, newUser)` returns true.
+- React can skip the state update.
+- Effect doesn't run again.
+
+**New Reference:**
+
+```jsx
+const newUser = { name: "Saif" };
+setUser(newUser);
+```
+
+- Different object reference.
+- `Object.is(user, newUser)` returns false.
+- React accepts the state update.
+- Effect runs again after the render commits.
+
+### 5. Important React Rules
+
+1. React compares Effect dependencies using `Object.is()`.
+2. Primitive values are compared by value.
+3. Objects and arrays are compared by reference.
+4. Same dependency value means the Effect doesn't run again because of that dependency.
+5. A new object reference can trigger an Effect even when its contents are identical.
+6. Never directly mutate React state objects or arrays.
+7. Use a new object or array when updating state.
+
+### 6. Quick Revision
+
+| Comparison | Result |
+|---|---|
+| `Object.is(10, 10)` | true |
+| `Object.is("Hello", "Hello")` | true |
+| `Object.is([], [])` | false |
+| `Object.is({}, {})` | false |
+| `const a = {}; const b = a; Object.is(a, b)` | true |
+
+### Golden Rule
+
+**Same primitive value = true.**
+
+**Same object reference = true.**
+
+**Different object references = false, even if the data is identical.**
+
+---
+
+**Topic:** JavaScript Fundamentals + React useEffect  
+**Week:** 11 – Side Effects and Data Fetching
+
