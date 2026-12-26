@@ -345,3 +345,30 @@ export function ResizeTracker() {
 4. Component unmount hota hai.
 5. removeEventListener() listener remove karta hai.
 
+### Import Rule
+
+* removeEventListener() mein wahi function reference dena zaroori hai * * jo addEventListener() mein diya tha.
+ 
+**Wrong:**
+```jsx
+window.addEventListener("resize", () => {
+  console.log("Resize");
+});
+
+window.removeEventListener("resize", () => {
+  console.log("Resize");
+});
+```
+
+* Dono arrow functions alag references hain, isliye listener remove nahi hoga.
+ 
+**Correct:**
+```jsx
+function handleResize() {
+  console.log("Resize");
+}
+
+window.addEventListener("resize", handleResize);
+
+window.removeEventListener("resize", handleResize);
+```
