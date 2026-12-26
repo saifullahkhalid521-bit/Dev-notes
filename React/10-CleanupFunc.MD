@@ -89,3 +89,110 @@ useEffect(() => {
 3. Timer start hota hai.
 4. Component unmount hota hai.
 5. Cleanup function timer stop karta hai.
+
+
+## return () => {} Syntax
+
+Sabse pehle ye basic structure:
+```jsx
+ useEffect(() => {
+
+  // Setup code
+
+  return () => {
+    // Cleanup code
+  };
+
+}, []);
+```
+isme 2 functions hain:
+
+1. Setup function: useEffect ke andar wala function. Ye effect start karta hai.
+2. Cleanup function: return ke andar wala function. Ye effect se create kiye resources ko clean karta hai.
+
+### Example Code
+```jsx
+import { useEffect } from "react";
+
+export function Timer() {
+
+  useEffect(() => {
+
+    console.log("Timer Started");
+
+    const timer = setInterval(() => {
+      console.log("Hello React!");
+    }, 1000);
+
+    return () => {
+      console.log("Timer Stopped");
+      clearInterval(timer);
+    };
+
+  }, []);
+
+  return <h2>Timer Component</h2>;
+}
+```
+
+**Execution flow**
+
+1. Component Mount
+   Timer Component screen par aata hai.
+
+2. Setup Function
+   Timer Started console mein print hota hai.
+
+3. setInterval()
+   Har second Hello React! print hota hai.
+
+4. Component Unmount   
+   Component screen se remove hota hai.
+
+5. Cleanup Function   
+   clearInterval(timer) timer stop kar deta hai.
+
+Ek important rule
+Cleanup function sirf component unmount hone par nahi chalta.
+
+Agar dependencies change hoti hain, toh React:
+1. Previous effect ka cleanup chalata hai.
+2. New effect setup chalata hai.
+
+### Example:
+```jsx
+useEffect(() => {
+  console.log("Effect Started:", count);
+
+  return () => {
+    console.log("Cleanup:", count);
+  };
+}, [count]);
+```
+
+Agar count 0 se 1 hota hai:
+Effect Started: 0
+Cleanup: 0
+Effect Started: 1
+
+
+Note: Development Strict Mode mein React initial setup ke baad extra cleanup aur setup bhi run kar sakta hai.
+
+
+
+Agar count ki initial value 0 hai aur dependency [count] hai, toh:
+- Component mount hota hai.
+- Count 0 se 1 hota hai.
+- Count 1 se 2 hota hai.
+- Component unmount hota hai.
+Setup aur Cleanup kis order mein execute honge?
+
+
+* Correct execution sequence:
+Action	                       ||Console output
+Component mount (count = 0)	   ||Setup: 0
+Count 0 → 1	                   ||Cleanup: 0
+New count = 1	                 ||Setup: 1
+Count 1 → 2	                   ||Cleanup: 1
+New count = 2	                 ||Setup: 2
+Component unmount	             ||Cleanup: 2
