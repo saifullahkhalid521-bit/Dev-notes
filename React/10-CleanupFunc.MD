@@ -273,3 +273,75 @@ function Child() {
   return <h2>Hello from Child!</h2>;
 }
 ```
+
+## Event Listeners & Cleanup
+
+* React component mein Event Listeners ko kaise add aur remove karte hain.
+
+### Event Listener kya hota hai?
+* JavaScript mein addEventListener() kisi event ko listen karne ke liye use hota hai.
+
+**Example:**
+```js
+window.addEventListener("resize", () => {
+  console.log("Window Resized!");
+});
+```
+
+* Jab browser window ka size change hoga, callback execute hoga.
+
+Common events:
+- click
+- resize
+- scroll
+- keydown
+- mousemove
+
+### Problem without Cleanup
+
+Imagine karo tumne React component mein window ka resize event listener add kiya.
+
+```jsx
+useEffect(() => {
+  window.addEventListener("resize", () => {
+    console.log("Window Resized!");
+  });
+}, []);
+```
+
+**Problem:** Component unmount hone ke baad bhi listener active reh sakta hai.
+
+* Isliye humein removeEventListener() use karna padta hai.
+
+### Cleanup with removeEventListener()
+
+```jsx
+import { useEffect } from "react";
+
+export function ResizeTracker() {
+
+  useEffect(() => {
+
+    function handleResize() {
+      console.log("Window Resized!");
+    }
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+
+  }, []);
+
+  return <h2>Resize Tracker Active</h2>;
+}
+```
+ 
+**Execution flow**
+1. Component mount hota hai.
+2. addEventListener() listener attach karta hai.
+3. Window resize hone par handleResize() execute hota hai.
+4. Component unmount hota hai.
+5. removeEventListener() listener remove karta hai.
+
