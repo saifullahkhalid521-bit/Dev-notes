@@ -196,3 +196,80 @@ New count = 1	                 ||Setup: 1
 Count 1 → 2	                   ||Cleanup: 1
 New count = 2	                 ||Setup: 2
 Component unmount	             ||Cleanup: 2
+
+
+## Component Unmounting 
+
+Is part mein hum Parent aur Child components ke through practically samjhenge:
+
+* Component mount kab hota hai?
+* Component unmount kab hota hai?
+* Unmount hone par cleanup kaise execute hota hai?
+* Timer ko cleanup se kaise stop karte hain?
+
+**Unmounting ka matlab hai React component ka UI se remove ho jana**
+
+```jsx
+import { useState } from "react";
+
+function Parent() {
+  const [show, setShow] = useState(true);
+
+  return (
+    <div>
+      <button onClick={() => setShow(!show)}>
+        Toggle Child
+      </button>
+
+      {show && <Child />}
+    </div>
+  );
+}
+
+function Child() {
+  return <h2>Hello from Child!</h2>;
+}
+```
+**What's happening here**
+1. Initial render (show === true): Child mounts—React creates its DOM node (<h2>Hello from Child!</h2>) and runs any mount effects inside Child.
+
+2. First click (show becomes false): Child unmounts—React removes <h2> from the DOM and runs any cleanup functions inside Child.
+
+3. Second click (show becomes true): Child mounts fresh again—any internal useState inside Child starts over from its initial value.
+
+#### Complete example with timer
+
+```jsx
+import { useState, useEffect } from "react";
+
+function Parent() {
+  const [show, setShow] = useState(true);
+
+  return (
+    <div>
+      <button onClick={() => setShow(!show)}>
+        Toggle Child
+      </button>
+
+      {show && <Child />}
+    </div>
+  );
+}
+
+function Child() {
+  useEffect(() => {
+    console.log("Child Mounted");
+
+    const timer = setInterval(() => {
+      console.log("Timer Running");
+    } , 1000);
+
+    return () => {
+      console.log("Child Unmounted - Cleanup Executed");
+      clearInterval(timer);
+    };
+  }, []);
+
+  return <h2>Hello from Child!</h2>;
+}
+```
