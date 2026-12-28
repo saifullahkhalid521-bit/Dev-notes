@@ -456,3 +456,39 @@ export function UsersList() {
   );
 }
 ```
+ 
+**Short Note**
+
+1. API kya hoti hai?
+
+API (Application Programming Interface) ek medium hai jo do software applications ko communicate karne deta hai. Iske through React application external server se data request kar sakti hai.
+
+
+2. fetch() ka Introduction
+
+fetch() JavaScript ka built-in function hai jo API ko HTTP request bhejne ke liye use hota hai. Ye immediately actual data nahi, balki ek Promise return karta hai.
+
+
+3. async/await with useEffect
+
+API fetching ek side effect hai, isliye hum generally useEffect ke andar API request karte hain. async/await ka use Promise ko easily handle karne ke liye hota hai.
+
+
+4. API Response Handle Karna
+
+fetch() se Response object milta hai, jisme status, ok aur headers jaisi properties hoti hain. response.ok check karta hai ki HTTP status successful range (200–299) mein hai ya nahi.
+
+
+5. JSON Data Convert Karna
+
+response.json() response body ko JavaScript object ya array mein convert karta hai. Ye bhi Promise return karta hai, isliye generally await response.json() use karte hain.
+
+
+6. API Data ko React State Mein Store Karna
+
+API se converted data receive hone ke baad setState function se use React state mein store karte hain. Isse state update hone par React component re-render hota hai.
+
+
+7. API Data ko JSX Mein Render Karna
+
+API se mile array data ko JSX mein display karne ke liye .map() use karte hain. Har list item ko unique key prop dena chahiye, generally key={user.id}.
