@@ -294,3 +294,44 @@ useEffect(() => {
 }, []);
 ```
 Abhi humne throw new Error() introduce kiya hai. Isko Loading and Error States mein properly handle karenge.
+
+
+## JSON Data Conversion
+
+### response.json() kya karta hai?
+
+Jab hum fetch() se response receive karte hain, toh humein Response object milta hai.
+
+Actual JSON body ko JavaScript data mein convert karne ke liye hum use karte hain:
+
+response.json()
+
+#### Example
+```jsx
+useEffect(() => {
+  async function getUsers() {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    const data = await response.json();
+
+    console.log(data);
+  }
+
+  getUsers();
+}, []);
+```
+Ab data mein JavaScript array of objects milega.
+
+### Dono await kyun hain?
+Ye bahut important hai:
+
+const response = await fetch("API_URL");
+const data = await response.json();
+
+
+* First await: Server se response aane ka wait.
+* Second await: Response body ko read aur JSON mein convert hone ka wait.
+
+response.json() bhi Promise return karta hai.
