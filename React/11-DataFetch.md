@@ -74,3 +74,47 @@ Request process karta hai
 Step 3 – Response
 
 Server response return karta hai
+
+### fetch() kya return karta hai?
+
+* fetch() immediately actual user data return nahi karta. Ye ek Promise return karta hai.
+
+Tumne JavaScript mein Promises aur async/await pehle padhe hain, toh ye concept tumhare liye familiar hona chahiye.
+
+```js
+const result = fetch("https://jsonplaceholder.typicode.com/users");
+
+console.log(result);
+```
+Console mein tumhe Promise milega, actual users ka data nahi.
+
+**Kyun?**
+
+Kyunki server se data aane mein time lagta hai. JavaScript request bhej kar baaki code execute kar sakti hai; response baad mein aata hai.
+
+
+### Promise ko handle kaise karte hain?
+Tumhare paas pehle se do methods hain:
+
+Method 1 – .then()
+```js
+fetch("https://jsonplaceholder.typicode.com/users")
+  .then((response) => {
+    console.log(response);
+  });
+```
+
+Method 2 – async/await
+```js
+async function getUsers() {
+  const response = await fetch(
+    "https://jsonplaceholder.typicode.com/users"
+  );
+
+  console.log(response);
+}
+
+getUsers();
+```
+
+Abhi dono examples sirf response object dikhayenge, actual JSON users nahi.
