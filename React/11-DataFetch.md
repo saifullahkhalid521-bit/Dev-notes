@@ -274,3 +274,23 @@ if (!response.ok) {
 * response.ok === false: Status code successful range mein nahi hai.
 Important: fetch() normally 404 ya 500 response par automatically reject nahi hota. Isliye response.ok check karna zaroori hai.
 
+### Complete response handling example
+```jsx
+useEffect(() => {
+  async function getUsers() {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch users");
+    }
+
+    console.log(response.status);
+    console.log(response.ok);
+  }
+
+  getUsers();
+}, []);
+```
+Abhi humne throw new Error() introduce kiya hai. Isko Loading and Error States mein properly handle karenge.
