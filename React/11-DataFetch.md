@@ -24,3 +24,28 @@ Public API ek aisi API hoti hai jise developers available access rules ke accord
   "email": "Sincere@april.biz"
 }
 ```
+
+## API data ko React main kaise handle karte hain?
+
+Jab API se data aata hai, toh woh automatically React screen par display nahi hota.
+
+Humein generally 3 steps follow karne hote hain:
+1. API se data fetch karna.
+2. Data ko React state mein store karna.
+3. State ke data ko JSX mein display karna.
+
+### Example
+
+```jsx
+const user = {
+  name: "Saif",
+  age: 22
+};
+
+// React mein state ke through ise store karke display kar sakte hain:
+const [user, setUser] = useState(null);
+
+
+Aur JSX mein:
+{user && <h2>{user.name}</h2>}
+```
