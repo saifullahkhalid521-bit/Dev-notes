@@ -335,3 +335,28 @@ const data = await response.json();
 * Second await: Response body ko read aur JSON mein convert hone ka wait.
 
 response.json() bhi Promise return karta hai.
+
+## API Data ko React State main Store Karna 
+
+
+### State kyun use karte hain?
+
+* Maan lo API se 10 users ka data receive hua.
+
+Humein is data ko React component mein store karna hai, taaki data update hone par React UI ko re-render kar sake.
+
+const [users, setUsers] = useState([]);
+ 
+* users: API data store karega.
+* setUsers: API data update karega.
+* []: Initially empty array, kyunki abhi data receive nahi hua.
+
+### API data state mein kaise store hoga?
+
+```jsx 
+const data = await response.json();
+
+setUsers(data);
+```
+Bas! API se converted data users state mein store ho jayega.
+
