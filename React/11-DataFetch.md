@@ -385,3 +385,36 @@ useEffect(() => {
 5. JSON conversion.
 6. setUsers(data) se state update.
 7. React component re-render.
+
+
+## API Data ko JSX mein Render Karna
+
+Maan lo tumhari users state mein 10 users ka array hai.
+
+Tumhe sabhi users screen par display karne hain.
+
+### .map() ka use
+
+React mein bhi hum .map() use karke array ke har item ke liye JSX element create karte hain.
+
+#### Example
+```jsx
+const users = [
+  { id: 1, name: "Saif" },
+  { id: 2, name: "Rahul" },
+  { id: 3, name: "Aman" }
+];
+
+{users.map((user) => (
+  <h2 key={user.id}>{user.name}</h2>
+))}
+```
+
+### key prop kya hai?
+
+<h2 key={user.id}>{user.name}</h2>
+
+React ko har list item ki unique identity dene ke liye key use karte hain.
+
+API data mein generally id available hoti hai, isliye key={user.id} use karna best hai.
+
