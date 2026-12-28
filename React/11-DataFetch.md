@@ -118,3 +118,64 @@ getUsers();
 ```
 
 Abhi dono examples sirf response object dikhayenge, actual JSON users nahi.
+
+**fetch() ke saath await ka use kyun karte hain?**
+await ka use isliye karte hain taaki JavaScript Promise settle hone tak us async function ke andar next statement ko wait karwaye. Isse humein resolved response ko easily variable mein receive karne ka mauka milta hai.
+
+## async/await with useEffect
+
+### API fetching mein useEffect ki zarurat kyun?
+
+Tumne pehle padha hai ki API se data fetch karna ek side effect hai.
+
+Aur React mein side effects handle karne ke liye hum useEffect use karte hain.
+
+Isliye generally API fetching ko useEffect ke andar likhte hain.
+
+#### Example
+```jsx
+useEffect(() => {
+  async function getUsers() {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    console.log(response);
+  }
+
+  getUsers();
+}, []);
+```
+### useEffect ke andar directly async kyun nahi likhte?
+
+Ye galat approach hai:
+```jsx
+useEffect(async () => {
+  const response = await fetch("API_URL");
+}, []);
+```
+
+**Reason:** useEffect callback se React ko cleanup function ya undefined expect hota hai. Lekin async function hamesha Promise return karta hai.
+
+Isliye hum useEffect ke andar ek separate async function banate hain aur use call karte hain.
+
+Correct structure:
+```jsx
+useEffect(() => {
+
+  async function getUsers() {
+    // API fetching
+  }
+
+  getUsers();
+
+}, []);
+```
+* Is code ka execution flow
+1. Component render hota hai.
+2. React UI commit karta hai.
+3. useEffect execute hota hai.
+4. getUsers() call hota hai.
+5. fetch() API request bhejta hai.
+6. await response aane ka wait karta hai.
+7. Response milne ke baad next code execute hota hai.
