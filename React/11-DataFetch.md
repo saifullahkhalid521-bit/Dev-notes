@@ -360,3 +360,28 @@ setUsers(data);
 ```
 Bas! API se converted data users state mein store ho jayega.
 
+### Complete flow samjho
+
+```jsx
+useEffect(() => {
+  async function getUsers() {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    const data = await response.json();
+
+    setUsers(data);
+  }
+
+  getUsers();
+}, []);
+```
+**Execution:**
+1. Component mount.
+2. useEffect execute.
+3. API request.
+4. Response receive.
+5. JSON conversion.
+6. setUsers(data) se state update.
+7. React component re-render.
