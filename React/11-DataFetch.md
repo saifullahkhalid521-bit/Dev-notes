@@ -179,3 +179,34 @@ useEffect(() => {
 5. fetch() API request bhejta hai.
 6. await response aane ka wait karta hai.
 7. Response milne ke baad next code execute hota hai.
+
+### Empty dependency array [] kyun?
+
+Hum generally initial mount par API fetch karna chahte hain.
+
+**Isliye:**
+```jsx
+useEffect(() => {
+  // Fetch API
+}, []);
+```
+
+Isse normal production behavior mein component ke initial mount par effect setup execute hota hai.
+
+Development Strict Mode mein extra setup/cleanup cycle ho sakta hai, ye yaad rakhna.
+
+#### Example
+```jsx
+Example:
+useEffect(() => {
+  async function getUsers() {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    console.log(response);
+  }
+
+  getUsers();
+}, []);
+```
