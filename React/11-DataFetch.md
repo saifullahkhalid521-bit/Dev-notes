@@ -418,3 +418,41 @@ React ko har list item ki unique identity dene ke liye key use karte hain.
 
 API data mein generally id available hoti hai, isliye key={user.id} use karna best hai.
 
+### Complete API Data Fetching Flow
+
+* Ab tak jo concepts seekhe hain, unko ek saath dekho:
+
+```jsx
+import { useEffect, useState } from "react";
+
+export function UsersList() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    async function getUsers() {
+      const response = await fetch(
+        "https://jsonplaceholder.typicode.com/users"
+      );
+
+      const data = await response.json();
+
+      setUsers(data);
+    }
+
+    getUsers();
+  }, []);
+
+  return (
+    <div>
+      <h2>Users List</h2>
+
+      {users.map((user) => (
+        <div key={user.id}>
+          <h3>{user.name}</h3>
+          <p>{user.email}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
