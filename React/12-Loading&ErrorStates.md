@@ -279,3 +279,81 @@ Users List
 * Leanne Graham
 * Ervin Howell
 * Clementine Bauch
+
+## Complete API Data-Fetching Component
+
+Ab saare concepts combine karte hain.
+
+Ye tumhara final component hai:
+```jsx
+export function FetchUsers() {
+
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+
+    async function getUsers() {
+
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch users");
+        }
+
+        const data = await response.json();
+
+        setUsers(data);
+
+      } catch (err) {
+
+        setError(err.message);
+
+      } finally {
+
+        setLoading(false);
+
+      }
+    }
+
+    getUsers();
+
+  }, []);
+
+  if (loading) {
+    return <h2>Loading Users...</h2>;
+  }
+
+  if (error) {
+    return <h2>{error}</h2>;
+  }
+
+  return (
+    <div>
+      <h2>Users List</h2>
+
+      {users.map((user) => (
+        <div key={user.id}>
+          <h3>{user.name}</h3>
+          <p>{user.email}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+``` 
+
+**Final revision**
+1. Loading state	Request ke waqt loading indicator
+2. Error state	Error message store karna
+3. API success	Successful response handle karna
+4. API failure	Failed request handle karna
+5. Conditional rendering	State ke according UI display
+6. Complete component	Sab concepts combine karna
