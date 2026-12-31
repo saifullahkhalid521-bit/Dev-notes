@@ -33,3 +33,27 @@ setLoading(false);
 ```
 
 Isko finally block mein rakhna best hai, taaki request successful ho ya fail, loading state reset ho jaye.
+
+
+## Error State
+
+Ab maan lo API fail ho gayi. Hum user ko error message dikhana chahte hain.
+
+### Step 1. Error state banao
+
+```jsx
+const [error, setError] = useState("");
+```
+
+* "" = Koi error nahi.
+* Error message = API mein problem aayi hai.
+
+### Step 2. try, catch aur finally samjho
+
+Ye JavaScript ka error-handling mechanism hai.
+
+Block	       ||Kaam
+try	         ||Code execute karne ki koshish
+catch	       ||Error aane par handle karna
+finally	     ||Dono situations mein execute hota hai
+
