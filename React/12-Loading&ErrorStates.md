@@ -117,3 +117,39 @@ export function FetchUsers() {
   );
 }
 ```
+
+##  Is code ka execution flow
+
+1. Component Mount
+ 
+2. loading = true
+ 
+3. API Request
+
+**API Response**
+
+1. Success -> Users data saved
+
+or
+
+2. Error -> Error message saved
+
+
+finally → loading = false
+
+Users List or Error Message
+
+
+### important concepts yaad rakhna
+
+1. response.ok
+
+fetch() HTTP 404 ya 500 par automatically catch mein nahi jaata. Isliye response.ok check karte hain.
+
+2. throw new Error()
+
+Agar response successful nahi hai, toh manually error throw karte hain, jise catch handle karega.
+
+3. finally
+
+API successful ho ya fail, loading ko false karna zaroori hai.
