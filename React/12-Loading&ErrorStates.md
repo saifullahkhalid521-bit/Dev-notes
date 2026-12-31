@@ -153,3 +153,35 @@ Agar response successful nahi hai, toh manually error throw karte hain, jise cat
 3. finally
 
 API successful ho ya fail, loading ko false karna zaroori hai.
+
+
+## API Success Handling
+ 
+**Success handling ka matlab hai:**
+
+1. Check karna ki response successful hai.
+2. Response se data extract karna.
+3. Data ko state mein save karna.
+4. Loading ko stop karna.
+
+Sabse important check:
+```jsx
+if (!response.ok) {
+  throw new Error("API request failed");
+}
+```
+
+response.ok true hota hai jab HTTP status successful range (200–299) mein ho.
+
+Agar response successful nahi hai, toh throw new Error() error generate karega aur execution catch block mein chala jayega.
+
+### Example success flow:
+
+API Pequest
+
+response.ok === true
+
+setUsers(data)
+success
+
+Users data display.
