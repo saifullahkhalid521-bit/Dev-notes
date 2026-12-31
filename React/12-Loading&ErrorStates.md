@@ -185,3 +185,43 @@ setUsers(data)
 success
 
 Users data display.
+
+ 
+## API Failure Handling
+
+Ab API request fail hone par kya hoga?
+
+Iske liye hum try...catch use karte hain.
+
+**Example**
+```jsx
+try {
+  const response = await fetch("API_URL");
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch data");
+  }
+
+  const data = await response.json();
+
+  setUsers(data);
+
+} catch (err) {
+  setError(err.message);
+}
+```
+Yahan do situations ho sakti hain:
+ 
+**Situation A:** Server 404 ya 500 response deta hai.
+
+1. fetch() normally Response return karega.
+2. response.ok false hoga.
+3. throw new Error() execute hoga.
+4. catch error handle karega.
+
+**Situation B:** Internet connection fail ho jata hai.
+
+1. fetch() reject ho sakta hai.
+2. Execution catch mein chala jayega.
+
+Yaani catch HTTP errors aur network errors dono handle kar sakta hai, lekin HTTP errors ke liye humein response.ok manually check karna padta hai.
