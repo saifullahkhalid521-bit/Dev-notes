@@ -225,3 +225,57 @@ Yahan do situations ho sakti hain:
 2. Execution catch mein chala jayega.
 
 Yaani catch HTTP errors aur network errors dono handle kar sakta hai, lekin HTTP errors ke liye humein response.ok manually check karna padta hai.
+
+
+## Conditional Rendering
+
+Ab humare paas teen important states hain:
+
+```jsx
+const [users, setUsers] = useState([]);
+const [loading, setLoading] = useState(false);
+const [error, setError] = useState("");
+```
+
+Ab in states ke according UI change karna hai.
+
+**Case 1 Loading**
+```jsx
+if (loading) {
+  return <h2>Loading...</h2>;
+}
+```
+
+**Case 2 Error**
+```jsx
+if (error) {
+  return <h2>{error}</h2>;
+}
+```
+
+**Case 3 Success**
+```jsx
+return (
+  <div>
+    {users.map((user) => (
+      <h3 key={user.id}>{user.name}</h3>
+    ))}
+  </div>
+);
+```
+React mein is approach ko Conditional Rendering kehte hain.
+
+Matlab condition ke according different UI display karna.
+
+**UI states example**
+Loading...
+API request in progress
+
+Something went wrong
+API request failed
+
+Users List
+
+* Leanne Graham
+* Ervin Howell
+* Clementine Bauch
