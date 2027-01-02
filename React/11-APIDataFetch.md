@@ -455,6 +455,49 @@ export function UsersList() {
     </div>
   );
 }
+
+// Search user component
+
+export function SearchD () {
+  const [users , setUsers] = useState([]);
+  const [search , setSearch] = useState("");
+
+  useEffect(() => {
+    async function getData() {
+      const response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+      const data = await response.json();
+      setUsers(data);
+    }
+    getData();
+  },[users])
+
+  const filteredUsers = users.filter((user) => 
+    user.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return(
+    <div>
+      <h2>Users Data 🤖</h2>
+      <input type="text" value={search} placeholder="Enter Name" onChange={(e) => setSearch(e.target.value)} />
+
+      <div>
+        {filteredUsers.length > 0 ? (
+          filteredUsers.map((user) => (
+            <div key={user.id}>
+              <h3>{user.name}</h3>
+              <h5>{user.email}</h5>
+              <h5>{user.address.city}</h5>
+            </div>
+          ))
+        ) : ( 
+        <h3>No user found</h3> 
+        )}
+      </div>
+    </div>
+  )
+}
+
 ```
  
 **Short Note**
