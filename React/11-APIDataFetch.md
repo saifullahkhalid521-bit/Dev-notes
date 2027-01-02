@@ -9,7 +9,7 @@
    7. API data ko JSX mein render karna
 
 
-## API kya hoti hai?
+## 1 API kya hoti hai?
 
 Maan lo tum ek Weather App bana rahe ho. Tumhare paas weather ka data nahi hai, lekin kisi external service ke paas available hai.
 
@@ -59,7 +59,7 @@ Aur JSX mein:
 {user && <h2>{user.name}</h2>}
 ```
 
-## fetch() Introduction
+## 2 fetch() Introduction
 
 ### fetch() kya hai?
  
@@ -131,7 +131,7 @@ Abhi dono examples sirf response object dikhayenge, actual JSON users nahi.
 **fetch() ke saath await ka use kyun karte hain?**
 await ka use isliye karte hain taaki JavaScript Promise settle hone tak us async function ke andar next statement ko wait karwaye. Isse humein resolved response ko easily variable mein receive karne ka mauka milta hai.
 
-## async/await with useEffect
+## 3 async/await with useEffect
 
 ### API fetching mein useEffect ki zarurat kyun?
 
@@ -220,7 +220,7 @@ useEffect(() => {
 }, []);
 ```
 
-## API Response Handling
+## 4 API Response Handling
 
 Ab samjho ki server se response aane ke baad humein kya milta hai.
 
@@ -296,7 +296,7 @@ useEffect(() => {
 Abhi humne throw new Error() introduce kiya hai. Isko Loading and Error States mein properly handle karenge.
 
 
-## JSON Data Conversion
+## 5 JSON Data Conversion
 
 ### response.json() kya karta hai?
 
@@ -336,7 +336,7 @@ const data = await response.json();
 
 response.json() bhi Promise return karta hai.
 
-## API Data ko React State main Store Karna 
+## 6 API Data ko React State main Store Karna 
 
 
 ### State kyun use karte hain?
@@ -387,7 +387,7 @@ useEffect(() => {
 7. React component re-render.
 
 
-## API Data ko JSX mein Render Karna
+## 7 API Data ko JSX mein Render Karna
 
 Maan lo tumhari users state mein 10 users ka array hai.
 
